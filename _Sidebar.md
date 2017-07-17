@@ -1,8 +1,8 @@
-* [Home](https://github.com/rwth-acis/CAE-Model-Persistence-Service/wiki)
+* [Home](https://github.com/rwth-acis/CAE/wiki)
 * For users:
-  * [How to use the CAE](https://github.com/rwth-acis/CAE-Model-Persistence-Service/wiki/How-to-use-the-CAE)
+  * [How to use the CAE](https://github.com/rwth-acis/CAE/wiki/How-to-use-the-CAE)
 * For developers:
-  * [Deployment and Configuration](https://github.com/rwth-acis/CAE-Model-Persistence-Service/wiki/Deployment-and-Configuration)
-  * [Metrics](https://github.com/rwth-acis/CAE-Model-Persistence-Service/wiki/Metrics)
-  * [Services](https://github.com/rwth-acis/CAE-Model-Persistence-Service/wiki/Services)
-  * [Space configurations](https://github.com/rwth-acis/CAE-Model-Persistence-Service/wiki/Standard-space-configurations)
+  * [Deployment and Configuration](https://github.com/rwth-acis/CAE/wiki/Deployment-and-Configuration)
+  * [Metrics](https://github.com/rwth-acis/CAE/wiki/Metrics)
+  * [Services](https://github.com/rwth-acis/CAE/wiki/Services)
+  * [Space configurations](https://github.com/rwth-acis/CAE/wiki/Standard-space-configurations)
