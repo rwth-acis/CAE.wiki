@@ -3,6 +3,7 @@ The Community Application Editor uses [Yjs](http://y-js.org/) for the realizatio
 The content shared via Yjs should be documented here. Note, that the documentation is not complete yet.
 
 # Overview
+Note, for anonymous users there does not exist a sub. There's a different identifier used there.
 
 | Variable | Type  | Content Description                                                                                                                                                   |
 |----------|-------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
