@@ -1,0 +1,1 @@
+The Community Application Editor uses [Yjs](http://y-js.org/) for the realization of the shared modeling editor.
