@@ -6,3 +6,4 @@
   * [Metrics](https://github.com/rwth-acis/CAE/wiki/Metrics)
   * [Services](https://github.com/rwth-acis/CAE/wiki/Services)
   * [Space configurations](https://github.com/rwth-acis/CAE/wiki/Standard-space-configurations)
+  * [Yjs shared data](https://github.com/rwth-acis/CAE/wiki/Yjs-shared-data)
