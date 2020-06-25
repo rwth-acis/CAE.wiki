@@ -3,14 +3,13 @@ The Community Application Editor uses [Yjs](http://y-js.org/) for the realizatio
 The content shared via Yjs should be documented here. Note, that the documentation is not complete yet.
 
 # Overview
-Note, for anonymous users there does not exist a sub. There's a different identifier used there.
 
 | Variable | Type  | Content Description                                                                                                                                                   |
 |----------|-------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| data     | Map   | contains metamodel and model                                                                                                                                          |
+| data     | Map   | Contains metamodel, model and wireframe.                                                                                                                              |
 | users    | Map   | Maps Yjs client id to sub of logged in user.                                                                                                                          |
 | userList | Map   | Maps users sub to object containing more information on the user, e.g. name and email.                                                                                |
-| join     | Map   |                                                                                                                                                                       |
+| join     | Map   | Used for join and leave events of users.                                                                                                                              |
 | undo     | Array |                                                                                                                                                                       |
 | redo     | Array |                                                                                                                                                                       |
 | canvas   | Map   |                                                                                                                                                                       |
@@ -23,7 +22,7 @@ Note, for anonymous users there does not exist a sub. There's a different identi
 # Detailed description
 
 ## data
-The data map contains the keys "metamodel" and "model" and stores the (meta)model which gets used in the modeling space.
+The data map contains the keys "metamodel", "model" and "wireframe".
 
 ## users
 When a user enters the modeling space, then the activity widget (or the Canvas) from SyncMeta adds an entry to the users map.
@@ -34,3 +33,4 @@ The value gets set to the sub of the user which got received from Learning Layer
 The userList may be used to get more detailed information on users. When just having there sub, the userList allows to get more information such as the full name or email of a user.
 
 ## join
+The join-map is used to handle joining and leaving of users. If a user joins the modeling space, then a join message gets sent. This notifies the other users, that someone joined the modeling. Every user who receives this join message, also sends a join message back to all the other users. Since that, a new user will receive join events from every user too and can use these to find out which users are currently online.
