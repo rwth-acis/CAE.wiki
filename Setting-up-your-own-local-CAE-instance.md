@@ -13,27 +13,36 @@ The full CAE consists of the following docker images:
 - [cae-code-generation-service](https://hub.docker.com/r/rwthacis/cae-code-generation-service)
 - [cae-model-persistence-service](https://hub.docker.com/r/rwthacis/cae-model-persistence-service)
 - [cae-frontend](https://hub.docker.com/r/rwthacis/cae-frontend)
+- [cae-deployment](https://hub.docker.com/r/rwthacis/cae-deployment)
 
 ## y-websockets-service
 
 Needed for Yjs which is used by the CAE-Frontend for the shared modeling.
 You can start the container with the following command:
 ```
-docker run --name "yjs" -p 1234:1234 -d rwthacis/y-websockets-server
+docker run --name "yjs" -p 1234:1234 rwthacis/y-websockets-server
 ```
+After that Yjs is accessible at http://localhost:1234.
 
 ## mysql
 
 For persisting models the CAE uses a MySQL database.
 You can start the container with the following command:
 ```
-docker run --name "mysql" -p 3306:3306 -e MYSQL_ROOT_PASSWORD="<password>" -e MYSQL_DATABASE="commedit" -d mysql --character-set-server=utf8mb4 --character_set_filesystem=utf8 --collation-server=utf8mb4_unicode_ci --init-connect="SET NAMES utf8" --init_connect="SET collation_connection = utf8_general_ci" --skip-character-set-client-handshake --default-authentication-plugin=mysql_native_password
+docker run --name "mysql" -p 3306:3306 -e MYSQL_ROOT_PASSWORD="<password>" -e MYSQL_DATABASE="commedit" mysql --character-set-server=utf8mb4 --character_set_filesystem=utf8 --collation-server=utf8mb4_unicode_ci --init-connect="SET NAMES utf8" --init_connect="SET collation_connection = utf8_general_ci" --skip-character-set-client-handshake --default-authentication-plugin=mysql_native_password
 ```
+
 Note, that you have to select a password and replace the placeholder with it.
+After running the command, the MySQL database should be available at http://localhost:3306.
 
 ## cae-jenkins
 
+Jenkins is used for two jobs. The "Build-Job" gets the content of the temporary deployment repository and builds the microservices. The "Docker-Job" then starts a docker container by using the cae-deployment image.
+
+To start a local Jenkins instance, you can use the following command:
+```
 TODO
+```
 
 ## cae-code-generation-service
 
