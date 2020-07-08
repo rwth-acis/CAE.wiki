@@ -1,7 +1,8 @@
 Note: This wiki page is still work in progress.
 
-This setup guide for a local CAE instance is written in the perspective of a windows user.
-If you are using a different OS, then some things might be a little bit different for you.
+**Important**: This setup guide for a local CAE instance is written in the perspective of a windows user.
+If you are using a different OS, then some things might be a little different for you.
+Please also note, that some commands contain "^" as a "line-break" which allows for better readability. If you just copy and paste the command, then it will not work. But when you create a .cmd file and copy the command to that file, then running the .cmd file works!
 
 # Overview
 
@@ -14,6 +15,8 @@ The full CAE consists of the following docker images:
 - [cae-model-persistence-service](https://hub.docker.com/r/rwthacis/cae-model-persistence-service)
 - [cae-frontend](https://hub.docker.com/r/rwthacis/cae-frontend)
 - [cae-deployment](https://hub.docker.com/r/rwthacis/cae-deployment)
+
+In the following, we want to describe how you can start these containers for local development.
 
 ## y-websockets-service
 
@@ -41,8 +44,27 @@ Jenkins is used for two jobs. The "Build-Job" gets the content of the temporary 
 
 To start a local Jenkins instance, you can use the following command:
 ```
-TODO
+docker run --name "jenkins"^
+           -v //var/run/docker.sock:/var/run/docker.sock^
+           -p 8093:8083^
+           -p 8092:8082^
+           -p 8098:8088^
+           -p 8097:8087^
+           -e JENKINS_URL="http://localhost:8080"^
+           -e TEMP_DEPLOYMENT_REPO="https://github.com/<Org>/CAE-Deployment-Temp"^
+           -e DEPLOYMENT_URL="http://localhost:8087"^
+           -e HOST_IP="127.0.0.1"^
+           -e JENKINS_OPTS="--httpPort=8082"^
+           rwthacis/cae-jenkins
 ```
+Our Jenkins is running on port 8080 (inside the docker container), but you can access it via http://localhost:8092.
+Visit this site for an initial setup. Enter the initial admin password, you can get this when the container is starting (from the log) or by reading out the content of the file /var/jenkins_home/secrets/initialAdminPassword (in the docker container).
+After entering the password, select "Select plugins to install", then "None" and "Install". After that, click "Skip and continue as admin". Then you can click on "Save and Finish".
+Now you should see both the Build-Job as well as the Docker-Job.
+
+Now, enable "Allow anonymous read access" under Manage Jenkins > Configure Global Security > Authorization.
+
+TODO
 
 ## cae-code-generation-service
 
