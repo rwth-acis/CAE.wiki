@@ -6,7 +6,7 @@ The content shared via Yjs should be documented here. Note, that the documentati
 
 | Variable       | Type  | Content Description                                                                                                                     |
 |----------------|-------|-----------------------------------------------------------------------------------------------------------------------------------------|
-| data           | Map   | Contains metamodel, model, wireframe and metadataDoc.                                                                                                |
+| data           | Map   | Contains metamodel, model, wireframe and metadata information.                                                                                                |
 | users          | Map   | Maps Yjs client id to sub of logged in user.                                                                                            |
 | userList       | Map   | Maps users sub to object containing more information on the user, e.g. name and email.                                                  |
 | join           | Map   | Used for join and leave events of users.                                                                                                |
@@ -24,7 +24,21 @@ The content shared via Yjs should be documented here. Note, that the documentati
 
 ## data
 
-The data map contains the keys "metamodel", "model", "wireframe" and "metadataDoc".
+The data map contains the keys "metamodel", "model", "wireframe", "metadataDocString" and "metadataDoc".
+The value stored with key "metadataDocString" has the following structure:
+
+```json
+{
+    "info": {
+        "description": description,
+        "version": version,
+        "termsOfService": termsOfService
+    },
+    "definitions": schemasJson,
+    "nodes": nodeMetadataJson
+}
+```
+
 The value stored with key "metadataDoc" has the following structure
 
 ```json
@@ -70,4 +84,8 @@ The join-map is used to handle joining and leaving of users. If a user joins the
 
 ## widgetConfig
 
-This map currently only contains the key "view_only". If this is set to true, then the SyncMeta widgets should not have their editing functionalities enabled. Note, this shared map is currently only supported in the development version of the CAE.
+Note: These settings are still WIP.
+This map currently contains the keys "view_only" and "view_only_property_browser".
+By setting "view_only" to true, the editing functionalities of the Canvas, e.g. the possibility to add or delete a node, are disabled.
+
+When "view_only_property_browser" is set to true, the Property Browser disabled all the input fields. Then, the attributes that are displayed can only be viewed, but not edited.
