@@ -6,7 +6,7 @@ The content shared via Yjs should be documented here. Note, that the documentati
 
 | Variable       | Type  | Content Description                                                                                                                     |
 |----------------|-------|-----------------------------------------------------------------------------------------------------------------------------------------|
-| data           | Map   | Contains metamodel, model and wireframe.                                                                                                |
+| data           | Map   | Contains metamodel, model, wireframe and metadataDoc.                                                                                                |
 | users          | Map   | Maps Yjs client id to sub of logged in user.                                                                                            |
 | userList       | Map   | Maps users sub to object containing more information on the user, e.g. name and email.                                                  |
 | join           | Map   | Used for join and leave events of users.                                                                                                |
@@ -24,7 +24,19 @@ The content shared via Yjs should be documented here. Note, that the documentati
 
 ## data
 
-The data map contains the keys "metamodel", "model" and "wireframe".
+The data map contains the keys "metamodel", "model", "wireframe" and "metadataDoc".
+The value stored with key "metadataDoc" has the following structure
+
+```json
+{
+    "componentId": componentId,
+    "docType": "json",
+    "docString": "",
+    "docInput": infoNode
+}
+```
+
+and gets stored by the Swagger Widget.
 
 ## users
 
