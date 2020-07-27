@@ -26,6 +26,7 @@ You can start the container with the following command:
 docker run --name "yjs" -p 1234:1234 rwthacis/y-websockets-server
 ```
 After that Yjs is accessible at http://localhost:1234.
+To enable logging, you can add -e DEBUG="y*,-y:connector-message" to the command. Fore more information on logging, see [y-websockets-server](https://github.com/y-js/y-websockets-server).
 
 ## mysql
 
