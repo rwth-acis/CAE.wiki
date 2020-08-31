@@ -106,6 +106,7 @@ docker run --name "code-gen-service"^
            -p 8080:8080 -p 8443:8443 -p 9011:9011^
            rwthacis/cae-code-generation-service
 ```
+Note: Switch to the ba-philipp branch.
 
 There are several placeholders here, that you have to edit.
 The "\<GitUsername\>" and "\<GitPassword\>" should belong to a GitHub account which will be used to create new commits.
@@ -141,6 +142,7 @@ docker run --name "persistence-service"^
            rwthacis/cae-model-persistence-service
 ```
 Here you need to edit "\<DBPassword\>" only. It needs to be the same one which you have set for your MySQL database when starting the MySQL container.
+Note: Switch to the ba-philipp branch.
 
 
 ## cae-project-management-service
