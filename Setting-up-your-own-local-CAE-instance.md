@@ -117,6 +117,8 @@ It needs to be set to the value which can be found in Jenkins under "Build-Job" 
 
 The GitHub organization should contain a repository named "CAE-Templates" which can be forked from [rwth-acis/CAE-Templates](https://github.com/rwth-acis/CAE-Templates).
 Besides that the organization needs a repository named "CAE-Deployment-Temp" which will be used to store the applications source code before the deployment process starts.
+It is important that you initialize the CAE-Deployment-Temp repository, e.g. by 
+creating a first commit.
 
 ## cae-model-persistence-service
 
