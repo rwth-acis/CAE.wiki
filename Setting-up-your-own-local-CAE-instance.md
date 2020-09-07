@@ -112,7 +112,8 @@ There are several placeholders here, that you have to edit.
 The "\<GitUsername\>" and "\<GitPassword\>" should belong to a GitHub account which will be used to create new commits.
 Therefore, also a "\<GitUserMail\>" is required, which will be used for the commits.
 Then the "\<GitOrgName\>" must be the name of a GitHub organization which will be used to store the source code of the components.
-The "\<JenkinsToken\>" is used to trigger Jenkins job during deployment. It can be generated randomly. It should be in UUID format.
+The "\<JenkinsToken\>" is used to trigger Jenkins job during deployment.
+It needs to be set to the value which can be found in Jenkins under "Build-Job" -> "Configure" -> "Build Triggers" -> "Authentication Token".
 
 The GitHub organization should contain a repository named "CAE-Templates" which can be forked from [rwth-acis/CAE-Templates](https://github.com/rwth-acis/CAE-Templates).
 Besides that the organization needs a repository named "CAE-Deployment-Temp" which will be used to store the applications source code before the deployment process starts.
