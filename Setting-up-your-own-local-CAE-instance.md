@@ -95,6 +95,7 @@ docker run --name "code-gen-service"^
            -e SERVICE_PASSPHRASE="someNewPass"^
            -e GIT_USER="<GitUsername>"^
            -e GIT_PASSWORD="<GitPassword>"^
+           -e TOKEN="<PersonalAccessToken>"^
            -e GIT_USER_MAIL="<GitMail>"^
            -e GIT_ORGANIZATION="<GitOrgName>"^
            -e TEMPLATE_REPOSITORY="CAE-Templates"^
@@ -112,6 +113,7 @@ There are several placeholders here, that you have to edit.
 The "\<GitUsername\>" and "\<GitPassword\>" should belong to a GitHub account which will be used to create new commits.
 Therefore, also a "\<GitUserMail\>" is required, which will be used for the commits.
 Then the "\<GitOrgName\>" must be the name of a GitHub organization which will be used to store the source code of the components.
+The "\<PersonalAccessToken\>" should be a personal access token from a GitHub user account, which also has access to create new repositories in the git organization.
 The "\<JenkinsToken\>" is used to trigger Jenkins job during deployment.
 It needs to be set to the value which can be found in Jenkins under "Build-Job" -> "Configure" -> "Build Triggers" -> "Authentication Token".
 
