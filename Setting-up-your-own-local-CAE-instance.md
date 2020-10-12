@@ -165,8 +165,7 @@ docker run --name "project-management"^
            -e MYSQL_PASSWORD="<DBPassword>"^
            -e MYSQL_HOST=mysql^
            -e MYSQL_PORT=3306^
-           -e GITHUB_USER=<OrgUser>^
-           -e GITHUB_PASSWORD=<GitPassword>^
+           -e GITHUB_PERSONAL_ACCESS_TOKEN=<OrgUserPersonalAccessToken>^
            -e GITHUB_ORGANIZATION=<GitOrgName>^
            -e GITHUB_OAUTH_CLIENTID=<GitHubOAuthClientID>^
            -e GITHUB_OAUTH_CLIENTSECRET=<GitHubOAuthClientSecret>^
