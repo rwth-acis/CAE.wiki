@@ -3,7 +3,7 @@
   * [How to use the CAE](https://github.com/rwth-acis/CAE/wiki/How-to-use-the-CAE)
   * [External Dependencies](https://github.com/rwth-acis/CAE/wiki/External-Dependencies)
 * For developers:
-  * [Setting up your own local CAE instance [Docker]](https://github.com/rwth-acis/CAE/wiki/Setting-up-your-own-local-CAE-instance)
+  * [Setting up your own local CAE instance [Docker]](https://github.com/rwth-acis/CAE/wiki/Setting-up-your-own-local-CAE-instance-%5BDocker%5D)
   * [Deployment and Configuration](https://github.com/rwth-acis/CAE/wiki/Deployment-and-Configuration)
   * [Metrics](https://github.com/rwth-acis/CAE/wiki/Metrics)
   * [Services](https://github.com/rwth-acis/CAE/wiki/Services)
