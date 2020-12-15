@@ -177,7 +177,7 @@ For more information, on how to set the other variables, see the README of [rwth
 
 It is highly recommended to set "DISABLE_CATEGORY_CREATION" to true, because otherwise for all the test projects that you create during the development, categories in the Requirements Bazaar are created automatically (which are not really required if you do not work on the Requirements Bazaar connection).
 However, it is currently required to set the "REQ_BAZ_PROJECT_ID" variable to the id of a project in the Requirements Bazaar, even if category creation is disabled.
-You can therefore go to the [Requirements Bazaar](https://requirements-bazaar.org) and create a new project. Once this is done and you have the project opened in the Requirements Bazaar you find the project id in the URL (https://requirements-bazaar.org/projects/\<ReqBazProjectId\>).
+You can therefore go to the [Requirements Bazaar](https://requirements-bazaar.org) and create a new project. Once this is done and you have the project opened in the Requirements Bazaar you find the project id in the URL (https://requirements-bazaar.org/projects/ \<ReqBazProjectId\>).
 
 ## cae-frontend
 
