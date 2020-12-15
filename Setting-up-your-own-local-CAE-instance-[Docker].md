@@ -4,9 +4,6 @@ Note: This wiki page is still work in progress.
 If you are using a different OS, then some things might be a little different for you.
 Please also note, that some commands contain "^" as a "line-break" which allows for better readability. If you just copy and paste the command, then it will not work. But when you create a .cmd file and copy the command to that file, then running the .cmd file works!
 
-**Version information**: The CAE setup as described here already contains the project management functionalities and the versioning system. These updates are currently not yet merged into the master-branches of the corresponding repositories. You can find them in the ba-philipp branches.
-You may need to change the used images from DockerHub in the commands so that you can use the ba-philipp branch.
-
 # Overview
 
 The full CAE consists of the following docker images:
@@ -107,7 +104,6 @@ docker run --name "code-gen-service"^
            -p 8080:8080 -p 8443:8443 -p 9011:9011^
            rwthacis/cae-code-generation-service
 ```
-Note: Switch to the ba-philipp branch.
 
 There are several placeholders here, that you have to edit.
 The "\<GitUsername\>" and "\<GitPassword\>" should belong to a GitHub account which will be used to create new commits.
@@ -147,7 +143,6 @@ docker run --name "persistence-service"^
            rwthacis/cae-model-persistence-service
 ```
 Here you need to edit "\<DBPassword\>" only. It needs to be the same one which you have set for your MySQL database when starting the MySQL container.
-Note: Switch to the ba-philipp branch.
 
 
 ## cae-project-management-service
@@ -178,7 +173,6 @@ docker run --name "project-management"^
 Here you need to edit "\<DBPassword\>" again.
 The GitHub data used here is only used for the GitHub projects that are created for each CAE project. Thus, the information could be from a different account than the one entered in the Code Generation Service. But you can also use one organization for both.
 For more information, on how to set the other variables, see the README of [rwth-acis/CAE-Project-Management-Service](https://github.com/rwth-acis/CAE-Project-Management-Service).
-Note: Switch to the ba-philipp branch.
 
 It is highly recommended to set "DISABLE_CATEGORY_CREATION" to true, because otherwise for all the test projects that you create during the development, categories in the Requirements Bazaar are created automatically (which are not really required if you do not work on the Requirements Bazaar connection).
 
@@ -200,4 +194,3 @@ docker run --name cae-frontend^
            rwthacis/cae-frontend
 ```
 "\<GitOrgName\>" should be the name of your GitHub organization where the source code of the components is stored. It is used to link the CAE commits to the commits on GitHub. For information on the other variables see [rwth-acis/CAE-Frontend](https://github.com/rwth-acis/CAE-Frontend).
-Note: Switch to the ba-philipp branch.
