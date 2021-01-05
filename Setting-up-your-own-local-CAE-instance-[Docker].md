@@ -196,4 +196,6 @@ docker run --name cae-frontend^
            -p 8070:8070^
            rwthacis/cae-frontend
 ```
-"\<GitOrgName\>" should be the name of your GitHub organization where the source code of the components is stored. It is used to link the CAE commits to the commits on GitHub. For information on the other variables see [rwth-acis/CAE-Frontend](https://github.com/rwth-acis/CAE-Frontend).
+"\<GitOrgName\>" should be the name of your GitHub organization where the source code of the components is stored. It is used to link the CAE commits to the commits on GitHub.
+For authentication, the CAE-Frontend uses Learning Layers. To get a client id (which should be set as OIDC_CLIENT_ID variable), please visit https://api.learning-layers.eu/o/oauth2, create yourself an account or login, then go to the Self-service client registration and register a new client. It is important to set the redirect URIs and under "Access" you need to set the grant type to "implicit" and the response type to "token".
+For information on the other variables see [rwth-acis/CAE-Frontend](https://github.com/rwth-acis/CAE-Frontend).
