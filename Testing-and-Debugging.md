@@ -35,7 +35,8 @@ It takes time to do the same thing for the frontend, so instead of rebuilding ev
 `-v c:/Users/<Path...>/CAE-Frontend/cae-app:/usr/src/app/cae-app`
 
 For example:
-`docker run --name cae-frontend^
+```
+docker run --name cae-frontend^
           -e GIT_ORGANIZATION="<GitOrgName>"^
           -e GITHUB_OAUTH_CLIENTID="<GitHubOAuthClientID>"^
           -e DEPLOYMENT_URL="http://localhost:8087"^
