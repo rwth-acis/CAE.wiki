@@ -54,7 +54,7 @@ docker run --name "jenkins"^
            -p 8092:8082^
            -p 8098:8088^
            -p 8097:8087^
-           -e JENKINS_URL="http://localhost:8082"^
+           -e URL_JENKINS="http://localhost:8082"^
            -e TEMP_DEPLOYMENT_REPO="https://github.com/<Org>/CAE-Deployment-Temp"^
            -e DEPLOYMENT_URL="http://localhost:8087"^
            -e HOST_IP="127.0.0.1"^
@@ -74,7 +74,7 @@ Once you've done that, we need to do some minor changes to the Docker-Job.
 Therefore open the config of the Docker-Job by clicking on the Docker-Job first, then click on "Configure" on the left. Under "Build" you can find the shell command which gets executed. Edit the "docker run" command as follows:
 
 - Link the container with the Jenkins container by adding "--link jenkins:jenkins".
-- Change the environment variable JENKINS_URL from "-e JENKINS_URL=$JENKINS_URL" to "-e JENKINS_URL=jenkins:8082".
+- Change the environment variable JENKINS_URL from "-e JENKINS_URL=$URL_JENKINS" to "-e JENKINS_URL=jenkins:8082".
 
 Without these changes the local cae-deployment container (which we will setup later) will not be able to find and access Jenkins.
 
