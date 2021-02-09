@@ -1,5 +1,3 @@
-Note: This wiki page is still work in progress.
-
 **Important**: This setup guide for a local CAE instance is written in the perspective of a windows user.
 If you are using a different OS, then some things might be a little different for you.
 Please also note, that some commands contain "^" as a "line-break" which allows for better readability. If you just copy and paste the command, then it will not work. But when you create a .cmd file and copy the command to that file, then running the .cmd file works!
@@ -24,7 +22,7 @@ In the following, we want to describe how you can start these containers for loc
 Needed for Yjs which is used by the CAE-Frontend for the shared modeling.
 You can start the container with the following command:
 ```
-docker run --name "yjs" -p 1234:1234 rwthacis/y-websockets-server
+docker run --name "yjs" -p 1234:1234 registry.tech4comp.dbis.rwth-aachen.de/rwthacis/y-websockets-server
 ```
 After that Yjs is accessible at http://localhost:1234.
 Note: You will not see anything when you open the page in a web browser.
@@ -59,7 +57,7 @@ docker run --name "jenkins"^
            -e DEPLOYMENT_URL="http://localhost:8087"^
            -e HOST_IP="127.0.0.1"^
            -e JENKINS_OPTS="--httpPort=8082"^
-           rwthacis/cae-jenkins
+           registry.tech4comp.dbis.rwth-aachen.de/rwthacis/cae-jenkins
 ```
 You need to replace "\<Org\>" with the name of the GitHub organization where your CAE-Deployment-Temp repository is hosted. For more information see [this](https://github.com/rwth-acis/CAE/wiki/Setting-up-your-own-local-CAE-instance#cae-code-generation-service).
 
@@ -102,7 +100,7 @@ docker run --name "code-gen-service"^
            -e BUILD_JOB_NAME="Build-Job"^
            -e DOCKER_JOB_NAME="Docker-Job"^
            -p 8080:8080 -p 8443:8443 -p 9011:9011^
-           rwthacis/cae-code-generation-service
+           registry.tech4comp.dbis.rwth-aachen.de/rwthacis/cae-code-generation-service
 ```
 
 There are several placeholders here, that you have to edit.
@@ -140,7 +138,7 @@ docker run --name "persistence-service"^
            -e BOOTSTRAP="code-gen-service:9011"^
            -e CROSS_ORIGIN_RESSOURCE_DOMAIN="*"^
            -e INIT_WIREFRAME_EXTENSION="true"^
-           rwthacis/cae-model-persistence-service
+           registry.tech4comp.dbis.rwth-aachen.de/rwthacis/cae-model-persistence-service
 ```
 Here you need to edit "\<DBPassword\>" only. It needs to be the same one which you have set for your MySQL database when starting the MySQL container.
 
@@ -169,7 +167,7 @@ docker run --name "project-management"^
            -e BOOTSTRAP=persistence-service:9012^
            -e REQ_BAZ_PROJECT_ID=<ReqBazProjectId>^
            -e DISABLE_CATEGORY_CREATION=true^
-           rwthacis/cae-project-management-service
+           registry.tech4comp.dbis.rwth-aachen.de/rwthacis/cae-project-management-service
 ```
 Here you need to edit "\<DBPassword\>" again.
 The GitHub data used here is only used for the GitHub projects that are created for each CAE project. Thus, the information could be from a different account than the one entered in the Code Generation Service. But you can also use one organization for both.
@@ -194,7 +192,7 @@ docker run --name cae-frontend^
            -e CODE_EDITOR_BOWER="http://localhost:8070/cae-frontend/liveCodeEditorWidget/bower_components/"^
            -e OIDC_CLIENT_ID="<OIDC_CLIENT_ID>"^
            -p 8070:8070^
-           rwthacis/cae-frontend
+           registry.tech4comp.dbis.rwth-aachen.de/rwthacis/cae-frontend
 ```
 "\<GitOrgName\>" should be the name of your GitHub organization where the source code of the components is stored. It is used to link the CAE commits to the commits on GitHub.
 For authentication, the CAE-Frontend uses Learning Layers. To get a client id (which should be set as OIDC_CLIENT_ID variable), please visit https://api.learning-layers.eu/o/oauth2, create yourself an account or login, then go to the Self-service client registration and register a new client. It is important to set the redirect URIs and under "Access" you need to set the grant type to "implicit" and the response type to "token".
