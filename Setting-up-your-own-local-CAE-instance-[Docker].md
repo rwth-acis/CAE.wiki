@@ -105,7 +105,8 @@ docker run --name "code-gen-service"^
 
 There are several placeholders here, that you have to edit.
 The "\<GitUsername\>" and "\<GitPassword\>" should belong to a GitHub account which will be used to create new commits.
-Therefore, also a "\<GitUserMail\>" is required, which will be used for the commits.
+Please note, that the password needs to be a personal access token from GitHub.
+Besides that, a "\<GitUserMail\>" is required, which will be used for the commits.
 Then the "\<GitOrgName\>" must be the name of a GitHub organization which will be used to store the source code of the components.
 The "\<PersonalAccessToken\>" should be a personal access token from a GitHub user account, which also has access to create new repositories in the git organization.
 The "\<JenkinsToken\>" is used to trigger Jenkins job during deployment.
